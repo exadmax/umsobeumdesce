@@ -6,173 +6,354 @@
 <title>UmSobeUmDesce</title>
 <style>
   :root {
-    color-scheme: light dark;
-    --bg: #0f1115;
-    --panel: #171a21;
-    --text: #e8eaed;
-    --muted: #9aa1ac;
-    --accent: #5b8def;
-    --accent-text: #0b0d10;
-    --border: #262b35;
+    --charcoal: #17130f;
+    --ink-soft: #241f19;
+    --bone: #f3ede2;
+    --paper-soft: #e9e0d1;
+    --amber: #f0a23d;
+    --amber-dim: #b97c2e;
+    --teal: #2fa39a;
+    --teal-dim: #227b74;
+    --steel: #776e60;
+    --steel-light: #9c9182;
+
+    --bg: var(--charcoal);
+    --panel: var(--ink-soft);
+    --text: var(--bone);
+    --muted: var(--steel-light);
+    --border: #33291f;
+    --border-strong: #443626;
   }
+
   @media (prefers-color-scheme: light) {
     :root {
-      --bg: #f6f7f9;
-      --panel: #ffffff;
-      --text: #14161a;
-      --muted: #5b6270;
-      --accent: #2f6fed;
-      --accent-text: #ffffff;
-      --border: #e3e6ea;
+      --bg: var(--bone);
+      --panel: var(--paper-soft);
+      --text: #221c14;
+      --muted: var(--steel);
+      --border: #d9cdb8;
+      --border-strong: #c7b89e;
     }
   }
+  :root[data-theme="dark"] {
+    --bg: var(--charcoal);
+    --panel: var(--ink-soft);
+    --text: var(--bone);
+    --muted: var(--steel-light);
+    --border: #33291f;
+    --border-strong: #443626;
+  }
+  :root[data-theme="light"] {
+    --bg: var(--bone);
+    --panel: var(--paper-soft);
+    --text: #221c14;
+    --muted: var(--steel);
+    --border: #d9cdb8;
+    --border-strong: #c7b89e;
+  }
+
   * { box-sizing: border-box; }
+
   body {
     margin: 0;
-    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 48px 20px 80px;
-  }
-  h1 {
-    font-size: 2.1rem;
-    margin: 0 0 4px;
+
+  .display {
+    font-weight: 800;
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
-  .tagline {
+
+  .mono {
+    font-family: "SF Mono", "Consolas", "Roboto Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 22px 90px;
+  }
+
+  /* ---------- hero ---------- */
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
     color: var(--muted);
-    margin: 0 0 32px;
-    font-size: 1.05rem;
+    margin: 0 0 18px;
   }
-  .card {
+
+  .wordmark {
+    font-size: clamp(2.6rem, 9vw, 4.4rem);
+    line-height: 0.98;
+    margin: 0;
+  }
+  .wordmark .sobe { color: var(--amber); }
+  .wordmark .desce { color: var(--teal); }
+
+  .tagline {
+    max-width: 46ch;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 20px 0 40px;
+  }
+
+  /* ---------- call panel (hero CTA) ---------- */
+  .call-panel {
+    display: flex;
+    align-items: center;
+    gap: 28px;
     background: var(--panel);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 28px;
-    margin-bottom: 24px;
   }
-  .download-btn {
-    display: inline-flex;
+
+  .call-button {
+    position: relative;
+    flex: none;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    display: flex;
     align-items: center;
-    gap: 10px;
-    background: var(--accent);
-    color: var(--accent-text);
+    justify-content: center;
+    background:
+      radial-gradient(circle at 35% 30%, #3dc2b6, var(--teal) 60%, var(--teal-dim) 100%);
+    box-shadow:
+      0 0 0 3px var(--border-strong),
+      0 10px 24px -8px rgba(47, 163, 154, 0.55);
     text-decoration: none;
-    font-weight: 600;
-    font-size: 1.05rem;
-    padding: 14px 24px;
-    border-radius: 10px;
-    transition: transform 0.1s ease, opacity 0.1s ease;
+    flex-shrink: 0;
   }
-  .download-btn:hover { opacity: 0.9; }
-  .download-btn:active { transform: scale(0.98); }
-  .meta {
+  .call-button::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    border: 1px solid var(--teal-dim);
+    opacity: 0.5;
+    animation: ping 2.6s ease-out infinite;
+  }
+  @keyframes ping {
+    0%   { transform: scale(0.94); opacity: 0.55; }
+    70%  { transform: scale(1.18); opacity: 0; }
+    100% { transform: scale(1.18); opacity: 0; }
+  }
+  .call-button .arrow {
+    font-size: 2.1rem;
+    color: #06211f;
+    transform: translateY(-1px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .call-button::after { animation: none; display: none; }
+  }
+
+  .call-copy .label {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .call-copy .sub {
     color: var(--muted);
-    font-size: 0.85rem;
-    margin-top: 12px;
+    font-size: 0.86rem;
+    margin-top: 4px;
   }
-  h2 {
-    font-size: 1.15rem;
-    margin: 0 0 14px;
+  .call-copy .meta {
+    color: var(--muted);
+    font-size: 0.76rem;
+    margin-top: 10px;
+    line-height: 1.5;
+    max-width: 40ch;
   }
-  .flow {
+
+  /* ---------- floor plates ---------- */
+  h2.section-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    margin: 64px 0 16px;
+  }
+
+  .plates {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 16px;
   }
   @media (max-width: 560px) {
-    .flow { grid-template-columns: 1fr; }
+    .plates { grid-template-columns: 1fr; }
   }
-  .step {
+
+  .plate {
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
+    border-radius: 12px;
+    padding: 20px 22px;
+    background: var(--panel);
   }
-  .step .label {
-    font-weight: 600;
-    margin-bottom: 6px;
+  .plate .lamp-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
   }
-  .step ol {
+  .lamp {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .plate.sobe .lamp { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+  .plate.desce .lamp { background: var(--teal); box-shadow: 0 0 8px var(--teal); animation-delay: 1.5s; }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lamp { animation: none; opacity: 1; }
+  }
+  .plate .lamp-row .mono {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+  .plate.sobe .lamp-row .mono { color: var(--amber-dim); }
+  .plate.desce .lamp-row .mono { color: var(--teal-dim); }
+
+  .plate h3 {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+  }
+  .plate ol {
     margin: 0;
     padding-left: 18px;
-    color: var(--muted);
-    font-size: 0.92rem;
-    line-height: 1.5;
+    color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.65;
   }
-  .services {
+  .plate ol li::marker {
+    font-family: "SF Mono", "Consolas", ui-monospace, monospace;
+    color: var(--muted);
+  }
+
+  /* ---------- services ---------- */
+  .services-row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 4px;
+    margin-top: 6px;
   }
   .pill {
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
-    padding: 5px 12px;
+    padding: 6px 13px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .services-note {
+    color: var(--muted);
     font-size: 0.85rem;
+    margin: 0 0 14px;
+    max-width: 50ch;
+    line-height: 1.55;
+  }
+
+  /* ---------- footer / plate ---------- */
+  .plate-footer {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .plate-footer .mono {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
     color: var(--muted);
   }
-  footer {
-    color: var(--muted);
-    font-size: 0.8rem;
-    text-align: center;
-    margin-top: 40px;
-  }
-  footer a { color: inherit; }
+  .plate-footer a { color: var(--text); }
 </style>
 </head>
 <body>
 <main>
-  <h1>UmSobeUmDesce</h1>
-  <p class="tagline">Envie e receba arquivos direto de um app para Windows — sem cadastro, sem servidor próprio.</p>
+  <p class="eyebrow mono">PAINEL DE CONTROLE · TÉRREO AO PC DO SEU AMIGO</p>
+  <h1 class="wordmark display">
+    <span class="sobe">UM SOBE</span><br>
+    <span class="desce">UM DESCE</span>
+  </h1>
+  <p class="tagline">
+    Você manda o arquivo lá pra cima, seu amigo aperta o botão e ele desce
+    elevador abaixo até o Downloads dele. Sem cadastro, sem senha, sem
+    "crie uma conta pra enviar 200&nbsp;KB".
+  </p>
 
-  <div class="card">
-    <a class="download-btn" href="downloads/umsobeumdesce.exe" download>
-      ⬇ Baixar para Windows (.exe)
+  <div class="call-panel">
+    <a class="call-button" href="downloads/umsobeumdesce.exe" download aria-label="Baixar UmSobeUmDesce para Windows">
+      <span class="arrow">&#9660;</span>
     </a>
-    <p class="meta">Não requer instalação — baixe e execute. Windows pode exibir um aviso do SmartScreen por ser um app não assinado; clique em "Mais informações" → "Executar assim mesmo".</p>
-  </div>
-
-  <div class="card">
-    <h2>Como funciona</h2>
-    <div class="flow">
-      <div class="step">
-        <div class="label">📤 Enviar</div>
-        <ol>
-          <li>Escolha um arquivo único, vários arquivos ou uma pasta</li>
-          <li>O app empacota (zip) quando necessário e envia</li>
-          <li>Copie o link gerado e mande para quem vai receber</li>
-        </ol>
-      </div>
-      <div class="step">
-        <div class="label">📥 Receber</div>
-        <ol>
-          <li>Cole o link recebido</li>
-          <li>O app baixa o arquivo</li>
-          <li>Se for um zip, escolha se quer descompactar e em qual pasta</li>
-        </ol>
-      </div>
+    <div class="call-copy">
+      <div class="label">Baixar para Windows</div>
+      <div class="sub mono">umsobeumdesce.exe &middot; 8,4&nbsp;MB</div>
+      <p class="meta">
+        Aperte o botão, ele não emperra entre andares. O Windows vai fazer
+        bico (SmartScreen, porque não pagamos assinatura de certificado)
+        &mdash; clique em "Mais informações" &rarr; "Executar assim mesmo" e confie na gente.
+      </p>
     </div>
   </div>
 
-  <div class="card">
-    <h2>Serviços de envio suportados</h2>
-    <p class="meta" style="margin-top:0">Sem necessidade de conta em nenhum deles. O modo automático tenta cada um até um funcionar.</p>
-    <div class="services">
-      <span class="pill">0x0.st</span>
-      <span class="pill">catbox.moe</span>
-      <span class="pill">litterbox.catbox.moe</span>
-      <span class="pill">transfer.sh</span>
+  <h2 class="section-title mono">COMO FUNCIONA</h2>
+  <div class="plates">
+    <div class="plate sobe">
+      <div class="lamp-row">
+        <span class="lamp"></span>
+        <span class="mono">SOBE &#9650;</span>
+      </div>
+      <h3>Enviar</h3>
+      <ol>
+        <li>Escolha um arquivo, vários arquivos ou uma pasta</li>
+        <li>O app empacota em zip quando precisa</li>
+        <li>Copie o link gerado e mande pra quem vai receber</li>
+      </ol>
+    </div>
+    <div class="plate desce">
+      <div class="lamp-row">
+        <span class="lamp"></span>
+        <span class="mono">DESCE &#9660;</span>
+      </div>
+      <h3>Receber</h3>
+      <ol>
+        <li>Cole o link recebido</li>
+        <li>O app baixa o arquivo</li>
+        <li>Se for zip, escolha se quer descompactar e onde</li>
+      </ol>
     </div>
   </div>
 
-  <footer>
-    Código-fonte em <a href="https://github.com/exadmax/umsobeumdesce">github.com/exadmax/umsobeumdesce</a>
-  </footer>
+  <h2 class="section-title mono">SERVIÇOS SEM CADASTRO</h2>
+  <p class="services-note">
+    Nenhum pede conta, nenhum pede cartão, nenhum manda newsletter depois.
+    No modo automático o app testa um por um até algum aceitar &mdash; que nem
+    currículo.
+  </p>
+  <div class="services-row">
+    <span class="pill mono">0x0.st</span>
+    <span class="pill mono">catbox.moe</span>
+    <span class="pill mono">litterbox.catbox.moe</span>
+    <span class="pill mono">transfer.sh</span>
+  </div>
+
+  <div class="plate-footer">
+    <span class="mono">CÓDIGO-FONTE &middot; <a href="https://github.com/exadmax/umsobeumdesce">github.com/exadmax/umsobeumdesce</a></span>
+    <span class="mono">NENHUM ELEVADOR FOI USADO NA FABRICAÇÃO DESTE APP</span>
+  </div>
 </main>
 </body>
 </html>
