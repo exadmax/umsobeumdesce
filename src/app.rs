@@ -3,7 +3,7 @@ use std::sync::mpsc::{channel, Receiver, Sender};
 
 use crate::download::{self, DownloadEvent};
 use crate::packaging;
-use crate::upload::{self, UploadEvent};
+use crate::upload::{self, Backend as UploadBackend, UploadEvent};
 
 #[derive(Default, PartialEq, Eq, Clone, Copy)]
 enum Tab {
@@ -26,6 +26,7 @@ pub struct App {
 
     // Enviar
     pack_mode: PackMode,
+    upload_backend: UploadBackend,
     selected_paths: Vec<PathBuf>,
     upload_busy: bool,
     upload_status: String,
@@ -78,6 +79,19 @@ impl App {
             ui.selectable_value(&mut self.pack_mode, PackMode::SingleFile, "Arquivo único");
             ui.selectable_value(&mut self.pack_mode, PackMode::MultipleFiles, "Vários arquivos (zip)");
             ui.selectable_value(&mut self.pack_mode, PackMode::Folder, "Pasta (zip)");
+        });
+
+        ui.add_space(8.0);
+
+        ui.horizontal(|ui| {
+            ui.label("Serviço:");
+            egui::ComboBox::from_id_salt("upload_backend")
+                .selected_text(self.upload_backend.label())
+                .show_ui(ui, |ui| {
+                    for backend in UploadBackend::ALL {
+                        ui.selectable_value(&mut self.upload_backend, backend, backend.label());
+                    }
+                });
         });
 
         ui.add_space(8.0);
@@ -211,13 +225,14 @@ impl App {
         self.upload_status = "Preparando...".into();
 
         let mode = self.pack_mode;
+        let backend = self.upload_backend;
         let paths = self.selected_paths.clone();
         let (tx, rx) = channel();
         self.upload_rx = Some(rx);
 
         std::thread::spawn(move || match prepare_upload_path(mode, &paths, &tx) {
             Ok((file_path, _temp_guard)) => {
-                upload::upload_file(&file_path, tx);
+                upload::upload_file(&file_path, backend, tx);
             }
             Err(e) => {
                 let _ = tx.send(UploadEvent::Error(e));

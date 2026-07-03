@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UmSobeUmDesce</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #0f1115;
+    --panel: #171a21;
+    --text: #e8eaed;
+    --muted: #9aa1ac;
+    --accent: #5b8def;
+    --accent-text: #0b0d10;
+    --border: #262b35;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --text: #14161a;
+      --muted: #5b6270;
+      --accent: #2f6fed;
+      --accent-text: #ffffff;
+      --border: #e3e6ea;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+  h1 {
+    font-size: 2.1rem;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .tagline {
+    color: var(--muted);
+    margin: 0 0 32px;
+    font-size: 1.05rem;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--accent-text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 14px 24px;
+    border-radius: 10px;
+    transition: transform 0.1s ease, opacity 0.1s ease;
+  }
+  .download-btn:hover { opacity: 0.9; }
+  .download-btn:active { transform: scale(0.98); }
+  .meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 12px;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 0 0 14px;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 560px) {
+    .flow { grid-template-columns: 1fr; }
+  }
+  .step {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .step .label {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .step ol {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  footer {
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+    margin-top: 40px;
+  }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>UmSobeUmDesce</h1>
+  <p class="tagline">Envie e receba arquivos direto de um app para Windows — sem cadastro, sem servidor próprio.</p>
+
+  <div class="card">
+    <a class="download-btn" href="downloads/umsobeumdesce.exe" download>
+      ⬇ Baixar para Windows (.exe)
+    </a>
+    <p class="meta">Não requer instalação — baixe e execute. Windows pode exibir um aviso do SmartScreen por ser um app não assinado; clique em "Mais informações" → "Executar assim mesmo".</p>
+  </div>
+
+  <div class="card">
+    <h2>Como funciona</h2>
+    <div class="flow">
+      <div class="step">
+        <div class="label">📤 Enviar</div>
+        <ol>
+          <li>Escolha um arquivo único, vários arquivos ou uma pasta</li>
+          <li>O app empacota (zip) quando necessário e envia</li>
+          <li>Copie o link gerado e mande para quem vai receber</li>
+        </ol>
+      </div>
+      <div class="step">
+        <div class="label">📥 Receber</div>
+        <ol>
+          <li>Cole o link recebido</li>
+          <li>O app baixa o arquivo</li>
+          <li>Se for um zip, escolha se quer descompactar e em qual pasta</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Serviços de envio suportados</h2>
+    <p class="meta" style="margin-top:0">Sem necessidade de conta em nenhum deles. O modo automático tenta cada um até um funcionar.</p>
+    <div class="services">
+      <span class="pill">0x0.st</span>
+      <span class="pill">catbox.moe</span>
+      <span class="pill">litterbox.catbox.moe</span>
+      <span class="pill">transfer.sh</span>
+    </div>
+  </div>
+
+  <footer>
+    Código-fonte em <a href="https://github.com/exadmax/umsobeumdesce">github.com/exadmax/umsobeumdesce</a>
+  </footer>
+</main>
+</body>
+</html>
