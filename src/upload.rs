@@ -16,7 +16,7 @@ pub enum UploadEvent {
 pub enum Backend {
     #[default]
     Auto,
-    ZeroXZeroSt,
+    UploaderSh,
     Catbox,
     Litterbox,
     TransferSh,
@@ -25,7 +25,7 @@ pub enum Backend {
 impl Backend {
     pub const ALL: [Backend; 5] = [
         Backend::Auto,
-        Backend::ZeroXZeroSt,
+        Backend::UploaderSh,
         Backend::Catbox,
         Backend::Litterbox,
         Backend::TransferSh,
@@ -34,7 +34,7 @@ impl Backend {
     pub fn label(&self) -> &'static str {
         match self {
             Backend::Auto => "Automático (tenta vários)",
-            Backend::ZeroXZeroSt => "0x0.st",
+            Backend::UploaderSh => "uploader.sh",
             Backend::Catbox => "catbox.moe (permanente)",
             Backend::Litterbox => "litterbox.catbox.moe (72h)",
             Backend::TransferSh => "transfer.sh",
@@ -43,7 +43,7 @@ impl Backend {
 
     /// Concrete backends tried, in order, when `Auto` is selected.
     const AUTO_ORDER: [Backend; 4] = [
-        Backend::ZeroXZeroSt,
+        Backend::UploaderSh,
         Backend::Catbox,
         Backend::Litterbox,
         Backend::TransferSh,
@@ -95,7 +95,7 @@ fn build_client() -> Result<Client, String> {
 
 fn try_upload(client: &Client, backend: Backend, path: &Path) -> Result<String, String> {
     match backend {
-        Backend::ZeroXZeroSt => upload_multipart(client, path, "https://0x0.st", "file", &[]),
+        Backend::UploaderSh => upload_uploader_sh(client, path),
         Backend::Catbox => upload_multipart(
             client,
             path,
@@ -153,6 +153,18 @@ fn upload_put(client: &Client, path: &Path) -> Result<String, String> {
 
     let response = client
         .put(&target)
+        .body(bytes)
+        .send()
+        .map_err(|e| format!("Falha na requisição: {e}"))?;
+
+    finish_response(response)
+}
+
+fn upload_uploader_sh(client: &Client, path: &Path) -> Result<String, String> {
+    let bytes = std::fs::read(path).map_err(|e| format!("Falha ao ler arquivo: {e}"))?;
+
+    let response = client
+        .put("https://uploader.sh")
         .body(bytes)
         .send()
         .map_err(|e| format!("Falha na requisição: {e}"))?;
