@@ -161,11 +161,11 @@ fn upload_put(client: &Client, path: &Path) -> Result<String, String> {
 }
 
 fn upload_uploader_sh(client: &Client, path: &Path) -> Result<String, String> {
-    let bytes = std::fs::read(path).map_err(|e| format!("Falha ao ler arquivo: {e}"))?;
+    let file = std::fs::File::open(path).map_err(|e| format!("Falha ao ler arquivo: {e}"))?;
 
     let response = client
         .put("https://uploader.sh")
-        .body(bytes)
+        .body(file)
         .send()
         .map_err(|e| format!("Falha na requisição: {e}"))?;
 
