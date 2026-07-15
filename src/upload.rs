@@ -162,10 +162,12 @@ fn upload_put(client: &Client, path: &Path) -> Result<String, String> {
 
 fn upload_uploader_sh(client: &Client, path: &Path) -> Result<String, String> {
     let file = std::fs::File::open(path).map_err(|e| format!("Falha ao ler arquivo: {e}"))?;
+    let body = reqwest::blocking::Body::new(std::io::BufReader::new(file));
 
     let response = client
         .put("https://uploader.sh")
-        .body(file)
+        .header(reqwest::header::CONTENT_TYPE, "application/octet-stream")
+        .body(body)
         .send()
         .map_err(|e| format!("Falha na requisição: {e}"))?;
 
